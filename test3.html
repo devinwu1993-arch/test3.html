@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>男性情感依恋类型测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            padding: 40px 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            font-size: 1.6rem;
+        }
+        
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .rule-card {
+            background-color: #f8f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #2a5298;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .rule-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #1e3c72;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background-color: #eef2ff;
+        }
+        
+        .option.selected {
+            background-color: #e8f0ff;
+            border-color: #2a5298;
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: #2a5298;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            font-size: 1.05rem;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2a5298, #3a6ad8);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(42, 82, 152, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e4e6e9;
+            transform: translateY(-3px);
+        }
+        
+        .result-container {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .result-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            border-top: 8px solid;
+        }
+        
+        .result-type {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .result-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .result-section {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .result-section h3 {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .result-list {
+            list-style-type: none;
+        }
+        
+        .result-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .result-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .result-list i {
+            color: #2a5298;
+            margin-right: 12px;
+            margin-top: 5px;
+        }
+        
+        .score-display {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            height: 80px;
+            width: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+        }
+        
+        .anxiety .score-value {
+            background-color: #ffeaea;
+            color: #d32f2f;
+        }
+        
+        .avoidant .score-value {
+            background-color: #e8f0ff;
+            color: #1e3c72;
+        }
+        
+        .secure .score-value {
+            background-color: #e8f8f0;
+            color: #1b5e20;
+        }
+        
+        .result-anxiety {
+            border-color: #d32f2f;
+        }
+        
+        .result-avoidant {
+            border-color: #1e3c72;
+        }
+        
+        .result-secure {
+            border-color: #1b5e20;
+        }
+        
+        .progress-container {
+            margin: 30px 0;
+            background-color: #f0f2f5;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            transition: width 1s ease-in-out;
+        }
+        
+        .progress-anxiety {
+            background-color: #d32f2f;
+        }
+        
+        .progress-avoidant {
+            background-color: #1e3c72;
+        }
+        
+        .progress-secure {
+            background-color: #1b5e20;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.95rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question-card {
+                padding: 20px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .score-display {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart"></i> 情感依恋类型测试</h1>
+            <p class="subtitle">了解你的情感依恋类型，探索它如何影响你的亲密关系（男性版）</p>
+        </header>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 测试说明</h2>
+            <p>本测试旨在帮助你了解自己在亲密关系中的情感依恋类型。通过回答10个问题，你将获得关于自己依恋模式的分析和建议。请根据你的真实感受和经历选择最符合的选项。</p>
+            
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h3><i class="fas fa-star"></i> 计分规则</h3>
+                    <p>每题有3个选项：A / B / C，分别对应某一依恋类型。统计哪个选项选得最多，即对应相应的结果类型。</p>
+                </div>
+                
+                <div class="rule-card">
+                    <h3><i class="fas fa-clipboard-check"></i> 结果类型</h3>
+                    <p><strong>A选项最多</strong> → 焦虑型依恋</p>
+                    <p><strong>B选项最多</strong> → 回避型依恋</p>
+                    <p><strong>C选项最多</strong> → 相对安全型依恋</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> 情感依恋测试</h2>
+            <p>请仔细阅读以下题目，选择最符合你真实感受和行为的选项。答案没有对错之分，诚实回答才能获得准确结果。</p>
+            
+            <div class="test-container" id="testContainer">
+                <!-- 问题将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn btn-secondary" id="resetBtn">
+                    <i class="fas fa-redo"></i> 重置测试
+                </button>
+                <button class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> 提交测试查看结果
+                </button>
+            </div>
+        </div>
+        
+        <div class="section" id="resultSection" style="display: none;">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> 测试结果</h2>
+            <p>根据你的回答，以下是你的情感依恋类型分析：</p>
+            
+            <div class="score-display" id="scoreDisplay">
+                <!-- 分数将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressAnxiety"></div>
+                <div class="progress-bar" id="progressAvoidant"></div>
+                <div class="progress-bar" id="progressSecure"></div>
+            </div>
+            
+            <div class="result-container" id="resultContainer">
+                <!-- 结果将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>本测试仅供参考，不能替代专业心理评估。如果你在亲密关系中遇到持续困扰，建议寻求专业心理咨询师的帮助。</p>
+            <p>© 2023 情感依恋类型测试 | 基于依恋理论的心理测试工具</p>
+        </footer>
+    </div>
+
+    <script>
+        // 测试题目数据
+        const questions = [
+            {
+                text: "当对方消息回复变慢时，你通常会：",
+                options: [
+                    "A. 开始反复回想是不是自己说错了什么",
+                    "B. 表面不说，但心里会明显不安",
+                    "C. 基本不受影响，各忙各的"
+                ]
+            },
+            {
+                text: "在一段关系中，你更害怕的是：",
+                options: [
+                    "A. 被忽视、被取代",
+                    "B. 被对方过度依赖、失去自由",
+                    "C. 关系失衡或长期不健康"
+                ]
+            },
+            {
+                text: "当发生矛盾时，你更可能：",
+                options: [
+                    "A. 主动反复沟通，希望尽快缓和关系",
+                    "B. 先冷处理，拉开距离让情绪降下来",
+                    "C. 尝试理性讨论问题本身"
+                ]
+            },
+            {
+                text: "你对「亲密关系」的真实期待是：",
+                options: [
+                    "A. 希望对方能给我明确的安全感",
+                    "B. 希望彼此独立，不被情绪绑架",
+                    "C. 希望亲密但不过度依赖"
+                ]
+            },
+            {
+                text: "当你感觉对方态度变冷时：",
+                options: [
+                    "A. 会忍不住试探、确认对方想法",
+                    "B. 会下意识减少投入，保护自己",
+                    "C. 会先观察，再决定是否沟通"
+                ]
+            },
+            {
+                text: "你在关系中的常见状态是：",
+                options: [
+                    "A. 想很多、容易内耗",
+                    "B. 情绪不外露，但心里有距离感",
+                    "C. 情绪相对稳定"
+                ]
+            },
+            {
+                text: "你怎么看「表达需求」这件事？",
+                options: [
+                    "A. 很重要，但总担心说多了被嫌烦",
+                    "B. 不太习惯表达，更倾向自己消化",
+                    "C. 能根据情况清晰表达"
+                ]
+            },
+            {
+                text: "当对方需要空间时，你会：",
+                options: [
+                    "A. 感到焦虑，担心是不是关系要出问题",
+                    "B. 松一口气，觉得轻松",
+                    "C. 尊重对方，也照顾好自己"
+                ]
+            },
+            {
+                text: "你过去的情感经历更多是：",
+                options: [
+                    "A. 付出很多，但容易失去主动权",
+                    "B. 被评价为「有点冷」或「不好靠近」",
+                    "C. 相对平衡，问题能沟通解决"
+                ]
+            },
+            {
+                text: "如果用一句话形容你在关系中的状态：",
+                options: [
+                    "A. 很在意对方的反应",
+                    "B. 容易下意识拉开距离",
+                    "C. 能在亲密与独立间找到平衡"
+                ]
+            }
+        ];
+
+        // 结果数据
+        const results = {
+            anxiety: {
+                title: "焦虑型依恋",
+                color: "#d32f2f",
+                className: "result-anxiety",
+                description: "你在关系中非常重视连接感，对情感变化高度敏感。这并不是「太粘人」，而是一种对亲密关系极度认真的表现。",
+                strengths: [
+                    "情感投入度高",
+                    "感受力强",
+                    "愿意为关系付出"
+                ],
+                struggles: [
+                    "容易过度解读对方行为",
+                    "情绪被对方反应牵动",
+                    "内耗多，安全感不足"
+                ],
+                advice: [
+                    "把注意力从「对方在想什么」转回「我需要什么」",
+                    "降低试探行为，提升自我稳定感",
+                    "建立关系之外的稳定支点（事业 / 生活节奏）"
+                ]
+            },
+            avoidant: {
+                title: "回避型依恋",
+                color: "#1e3c72",
+                className: "result-avoidant",
+                description: "你习惯在情感中保持一定距离，重视独立与掌控感。这往往源于你对「失控」和「情绪负担」的天然警惕。",
+                strengths: [
+                    "理性、冷静",
+                    "自我边界感强",
+                    "不容易情绪失控"
+                ],
+                struggles: [
+                    "不自觉压抑真实需求",
+                    "对亲密关系有防御",
+                    "容易被误解为「冷漠」"
+                ],
+                advice: [
+                    "觉察「我是在需要空间，还是在逃避情绪」",
+                    "适度表达感受，而不是只表达观点",
+                    "允许关系中存在不完美和情绪波动"
+                ]
+            },
+            secure: {
+                title: "相对安全型依恋",
+                color: "#1b5e20",
+                className: "result-secure",
+                description: "你在关系中能兼顾亲密与独立，对情绪波动有一定承载力。这并不意味着你没有问题，而是你更容易自我修复。",
+                strengths: [
+                    "情绪相对稳定",
+                    "能沟通、能调整",
+                    "不容易过度内耗"
+                ],
+                struggles: [
+                    "在压力或重大情绪事件下，依恋模式可能会退化",
+                    "不要忽视自己的真实感受"
+                ],
+                advice: [
+                    "保持自我觉察",
+                    "在关系中持续优化沟通质量",
+                    "把安全型变成「稳定优势」"
+                ]
+            }
+        };
+
+        // 存储用户选择
+        let userSelections = Array(questions.length).fill(null);
+        
+        // 初始化测试
+        function initTest() {
+            const testContainer = document.getElementById('testContainer');
+            testContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optionIndex) => {
+                    const optionClass = userSelections[index] === optionIndex ? 'option selected' : 'option';
+                    optionsHTML += `
+                        <div class="${optionClass}" data-question="${index}" data-option="${optionIndex}">
+                            <div class="option-letter">${String.fromCharCode(65 + optionIndex)}</div>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `;
+                });
+                
+                questionCard.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                testContainer.appendChild(questionCard);
+            });
+            
+            // 添加选项点击事件
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // 更新选择
+                    userSelections[questionIndex] = optionIndex;
+                    
+                    // 更新UI
+                    const questionCard = this.closest('.question-card');
+                    questionCard.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+        }
+        
+        // 计算分数和结果
+        function calculateResult() {
+            let counts = { A: 0, B: 0, C: 0 };
+            
+            userSelections.forEach(selection => {
+                if (selection !== null) {
+                    const optionLetter = String.fromCharCode(65 + selection);
+                    counts[optionLetter]++;
+                }
+            });
+            
+            // 找出最大值
+            const maxCount = Math.max(counts.A, counts.B, counts.C);
+            let resultType = '';
+            
+            if (counts.A === maxCount) resultType = 'anxiety';
+            else if (counts.B === maxCount) resultType = 'avoidant';
+            else resultType = 'secure';
+            
+            return {
+                counts,
+                resultType,
+                maxCount
+            };
+        }
+        
+        // 显示结果
+        function showResult() {
+            // 检查是否已回答所有问题
+            const unanswered = userSelections.some(selection => selection === null);
+            if (unanswered) {
+                alert('请先回答所有问题再提交！');
+                return;
+            }
+            
+            const result = calculateResult();
+            const resultData = results[result.resultType];
+            
+            // 显示结果区域
+            document.getElementById('resultSection').style.display = 'block';
+            
+            // 更新分数显示
+            const total = questions.length;
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = `
+                <div class="score-item anxiety">
+                    <div class="score-value">${result.counts.A}</div>
+                    <div>焦虑型</div>
+                </div>
+                <div class="score-item avoidant">
+                    <div class="score-value">${result.counts.B}</div>
+                    <div>回避型</div>
+                </div>
+                <div class="score-item secure">
+                    <div class="score-value">${result.counts.C}</div>
+                    <div>安全型</div>
+                </div>
+            `;
+            
+            // 更新进度条
+            document.getElementById('progressAnxiety').className = 'progress-bar progress-anxiety';
+            document.getElementById('progressAnxiety').style.width = `${(result.counts.A / total) * 100}%`;
+            
+            document.getElementById('progressAvoidant').className = 'progress-bar progress-avoidant';
+            document.getElementById('progressAvoidant').style.width = `${(result.counts.B / total) * 100}%`;
+            
+            document.getElementById('progressSecure').className = 'progress-bar progress-secure';
+            document.getElementById('progressSecure').style.width = `${(result.counts.C / total) * 100}%`;
+            
+            // 生成结果卡片
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.className = `result-card ${resultData.className}`;
+            resultContainer.innerHTML = `
+                <h2 class="result-type" style="color: ${resultData.color}">${resultData.title}</h2>
+                <p class="result-description">${resultData.description}</p>
+                
+                <div class="result-section">
+                    <h3><i class="fas fa-star"></i> 你的优势</h3>
+                    <ul class="result-list">
+                        ${resultData.strengths.map(item => `<li><i class="fas fa-check"></i> ${item}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="result-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> 常见困扰</h3>
+                    <ul class="result-list">
+                        ${resultData.struggles.map(item => `<li><i class="fas fa-info-circle"></i> ${item}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="result-section">
+                    <h3><i class="fas fa-lightbulb"></i> 实用建议</h3>
+                    <ul class="result-list">
+                        ${resultData.advice.map(item => `<li><i class="fas fa-arrow-right"></i> ${item}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            resultContainer.style.display = 'block';
+            
+            // 滚动到结果区域
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 重置测试
+        function resetTest() {
+            userSelections = Array(questions.length).fill(null);
+            initTest();
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('resultContainer').style.display = 'none';
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 事件监听
+        document.getElementById('submitBtn').addEventListener('click', showResult);
+        document.getElementById('resetBtn').addEventListener('click', resetTest);
+        
+        // 初始化
+        initTest();
+    </script>
+</body>
+</html>
